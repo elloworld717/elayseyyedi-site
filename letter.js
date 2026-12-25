@@ -1,6 +1,7 @@
 const mini = document.querySelector(".mini");
 const overlay = document.querySelector(".overlay");
 const envelope = document.querySelector(".envelope");
+const paper = document.querySelector(".paper");
 
 mini.addEventListener("click", () => {
     overlay.classList.add("show");
@@ -16,3 +17,9 @@ overlay.addEventListener("click", (event) => {
         envelope.classList.remove("open");
     }
 });
+
+fetch("letterCon.txt")
+    .then((response) => response.text())
+    .then((text) => {
+        paper.textContent = text;
+    });
