@@ -423,7 +423,7 @@ p.show {
     transform: rotate(-10deg);
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.5s;
+    transition: none;
 
 }
 
@@ -500,8 +500,8 @@ p.show {
     }
 
     .hint {
-        top: -5%;
-        left: 140%;
+        top: -7%;
+        left: 126%;
         font-size: 3.5vh;
     }
 
