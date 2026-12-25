@@ -474,3 +474,40 @@ p.show {
     box-shadow: 0 0 2vh 0.5vh gold;
 
 }
+
+@media (max-width: 900px) {
+
+    p {
+        margin-bottom: 20vh;
+    }
+
+    .tree {
+        width: 17vh;
+        height: 27vh;
+    }
+
+    .mini {
+        top: 24%;
+        left: 54%;
+        width: 34%;
+        height: 13%;
+    }
+
+    .gift {
+        left: 78%;
+        width: 38%;
+        height: 18%;
+    }
+
+    .hint {
+        top: -5%;
+        left: 140%;
+        font-size: 3.5vh;
+    }
+
+    .arrow {
+        width: 8vh;
+        height: 7.7vh;
+    }
+
+}
