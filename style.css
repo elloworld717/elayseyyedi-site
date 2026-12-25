@@ -47,6 +47,7 @@ p.show {
     left: 20%;
     font-size: 30px;
     animation: fall 8s linear infinite;
+    pointer-events: none;
 
 }
 
@@ -199,4 +200,114 @@ p.show {
         height: 16vh;
     }
 
+}
+
+.mini {
+    position: absolute;
+    top: 34%;
+    left: 39%;
+    width: 22%;
+    height: 9%;
+    padding: 0;
+    border: 0;
+    z-index: 2;
+    cursor: pointer;
+    background: firebrick;
+    box-shadow: 0 0 1.5vh gold;
+}
+
+.mini::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: darkred;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    background: rgb(0 0 0 / 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.5s;
+}
+
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.envelope {
+    position: relative;
+    width: min(480px, 80vw);
+    aspect-ratio: 3 / 2;
+    background: maroon;
+    cursor: pointer;
+    transform: translate(-35vw, 5vh) scale(0.1);
+    transition: transform 0.7s ease-out;
+}
+
+.overlay.show .envelope {
+    transform: none;
+}
+
+.pocket, .flap {
+    position: absolute;
+    inset: 0;
+}
+
+.pocket {
+    z-index: 2;
+    background: firebrick;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+
+.flap {
+    z-index: 3;
+    background: darkred;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform 0.6s, z-index 0s 0.3s;
+}
+
+.paper {
+    position: absolute;
+    inset: 5%;
+    z-index: 1;
+    box-sizing: border-box;
+    padding: 24px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: ivory;
+    color: #333;
+    font-size: 20px;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.open .paper {
+    animation: take-out 1.6s 0.5s ease-in-out forwards;
+}
+
+@keyframes take-out {
+    50% { transform: translateY(-100%); z-index: 1; }
+    51% { transform: translateY(-100%); z-index: 4; }
+    100% { transform: none; z-index: 4; inset: -40% 0; }
+}
+
+@media (max-width: 900px) {
+    .mini {
+        left: 28%;
+        width: 44%;
+        height: 18%;
+    }
 }
