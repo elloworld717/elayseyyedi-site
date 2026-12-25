@@ -280,9 +280,11 @@ p.show {
 }
 
 .paper {
+
     position: absolute;
     inset: 5%;
     z-index: 1;
+    text-align: left;
     box-sizing: border-box;
     padding: 24px;
     overflow: auto;
@@ -292,6 +294,8 @@ p.show {
     font-size: 20px;
     line-height: 1.5;
     white-space: pre-line;
+    overflow-wrap: break-word;
+
 }
 
 .open .flap {
