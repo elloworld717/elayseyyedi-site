@@ -298,6 +298,15 @@ p.show {
 
 }
 
+.paper img {
+
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 24px auto 0;
+
+}
+
 .open .flap {
     transform: rotateX(180deg);
     z-index: 0;

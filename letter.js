@@ -22,4 +22,8 @@ fetch("letterCon.txt")
     .then((response) => response.text())
     .then((text) => {
         paper.textContent = text;
+        const photo = document.createElement("img");
+        photo.src = "FAT.jpg";
+        photo.alt = "";
+        paper.append(photo);
     });
