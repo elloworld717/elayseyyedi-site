@@ -15,6 +15,24 @@ h1 {
     font-size: min(80px, 15vw);
     color: gold;
     animation: appear 0.8s ease-out;
+    margin-top: 40vh;
+
+}
+
+p {
+
+    margin-top: 60vh;
+    margin-bottom: 40vh;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s ease-out;
+
+}
+
+p.show {
+
+    opacity: 1;
+    transform: translateY(0);
 
 }
 
